@@ -1,20 +1,30 @@
-import { Plus } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useT } from "../../lib/i18n/LocalizationProvider";
 import { useTasksQuery, useTaskMutations } from "./useTasks";
+import type { Task } from "./tasksApi";
 import { TaskRow } from "./TaskRow";
 
 const MAX_TITLE = 200;
 
+function finishedFirst(a: Task, b: Task): number {
+  const aTime = a.finishedOn ? new Date(a.finishedOn).getTime() : 0;
+  const bTime = b.finishedOn ? new Date(b.finishedOn).getTime() : 0;
+  return bTime - aTime;
+}
+
 export function HomePage() {
   const { t } = useT();
   const tasks = useTasksQuery();
-  const { create } = useTaskMutations();
+  const { create, setDone } = useTaskMutations();
   const [title, setTitle] = useState("");
   const [formError, setFormError] = useState<string | undefined>();
+  const [doneOpen, setDoneOpen] = useState(false);
 
-  const openTasks = (tasks.data ?? []).filter((task) => !task.done);
+  const all = tasks.data ?? [];
+  const openTasks = all.filter((task) => !task.done);
+  const doneTasks = all.filter((task) => task.done).sort(finishedFirst);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -31,6 +41,10 @@ export function HomePage() {
       console.error("Could not save the task", caught);
       setFormError(t("home.saveFailed"));
     }
+  }
+
+  function toggle(task: Task) {
+    setDone.mutate({ task, done: !task.done });
   }
 
   return (
@@ -73,11 +87,38 @@ export function HomePage() {
         ) : (
           <ul className="task-list">
             {openTasks.map((task) => (
-              <TaskRow key={task.ItemId} task={task} />
+              <TaskRow key={task.ItemId} task={task} onToggle={() => toggle(task)} pending={setDone.isPending} />
             ))}
           </ul>
         )}
       </section>
+
+      {tasks.isSuccess ? (
+        <section className="done-section">
+          <button
+            type="button"
+            className="done-heading"
+            aria-expanded={doneOpen}
+            onClick={() => setDoneOpen((value) => !value)}
+          >
+            <ChevronDown className={`done-caret${doneOpen ? " open" : ""}`} size={18} />
+            <span>{t("done.heading")} ({doneTasks.length})</span>
+          </button>
+          {doneOpen && doneTasks.length > 0 ? (
+            <ul className="task-list done-list">
+              {doneTasks.map((task) => (
+                <TaskRow
+                  key={task.ItemId}
+                  task={task}
+                  onToggle={() => toggle(task)}
+                  pending={setDone.isPending}
+                  doneLabel={t("done.undo")}
+                />
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
     </div>
   );
 }

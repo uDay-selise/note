@@ -348,3 +348,17 @@ button { cursor: pointer; font: inherit; }
 @media (max-width: 560px) {
   .add-box { flex-direction: column; }
 }
+
+/* Done section: folded heading + finished tasks */
+.done-section { margin-top: 32px; }
+.done-heading { align-items: center; background: transparent; border: 0; border-top: 2px solid hsl(var(--foreground)); color: hsl(var(--foreground)); display: flex; font-family: var(--font-mono); font-size: 13px; font-weight: 700; gap: 8px; letter-spacing: 0.06em; padding: 14px 2px; text-transform: var(--label-transform); width: 100%; }
+.done-heading:hover { color: hsl(var(--primary-text)); }
+.done-caret { transition: transform 0.15s ease; }
+.done-caret.open { transform: rotate(0deg); }
+.done-caret:not(.open) { transform: rotate(-90deg); }
+.done-list { margin-top: 6px; }
+.task-row.is-done { box-shadow: none; opacity: 0.85; }
+.task-row.is-done .task-title { text-decoration: line-through; text-decoration-thickness: 2px; }
+.task-check { display: inline-flex; flex: none; }
+.task-check input { accent-color: hsl(var(--primary)); cursor: pointer; height: 18px; width: 18px; }
+.task-undo { color: hsl(var(--muted-foreground)); }

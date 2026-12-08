@@ -7,4 +7,6 @@
 - [x] Define the Task record type with owner-only access rules (blocks-data-gateway-configuration)
 - [x] Home page lists open tasks and adds tasks (blocks-data-gateway-crud, HM-01)
 - [x] Add Home page words in English and Bangla (blocks-localization-configuration, blocks-localization-implementation)
+- [x] Tick a task done and move it to the folded Done section (blocks-data-gateway-crud, HM-02)
+- [x] Add Done section words in English and Bangla (blocks-localization-configuration, blocks-localization-implementation)
 - [x] Check and build app

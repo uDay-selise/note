@@ -33,6 +33,7 @@ export const defaultDictionary = {
   "home.due": "Due",
   "home.openHeading": "Open tasks",
   "done.heading": "Done",
+  "done.undo": "Mark this task not done",
   "profile.title": "Profile",
   "profile.subtitle": "Your signed-in account.",
   "notFound.title": "404",
