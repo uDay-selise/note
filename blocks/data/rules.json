@@ -1,3 +1,78 @@
 {
-  "policies": []
+  "security": [
+    { "schemaName": "Task", "operation": 0, "policyType": 0, "accessLevel": 3, "fieldNames": [] },
+    { "schemaName": "Task", "operation": 1, "policyType": 0, "accessLevel": 3, "fieldNames": [] },
+    { "schemaName": "Task", "operation": 2, "policyType": 0, "accessLevel": 3, "fieldNames": [] },
+    { "schemaName": "Task", "operation": 3, "policyType": 0, "accessLevel": 3, "fieldNames": [] }
+  ],
+  "policies": [
+    {
+      "schemaName": "Task",
+      "policyName": "task-read-own",
+      "policyDescription": "The owner reads only their own tasks",
+      "policyType": 0,
+      "operation": 0,
+      "fieldNames": [],
+      "priority": 0,
+      "isAllowPolicy": true,
+      "ruleGroup": {
+        "logicalOperator": 0,
+        "rules": [
+          { "leftSource": 1, "leftOperand": "CreatedBy", "operator": 0, "rightSource": 0, "rightOperand": "UserId" }
+        ],
+        "nestedGroups": []
+      }
+    },
+    {
+      "schemaName": "Task",
+      "policyName": "task-write-own",
+      "policyDescription": "The owner creates only their own tasks",
+      "policyType": 0,
+      "operation": 1,
+      "fieldNames": [],
+      "priority": 0,
+      "isAllowPolicy": true,
+      "ruleGroup": {
+        "logicalOperator": 0,
+        "rules": [
+          { "leftSource": 0, "leftOperand": "Roles", "operator": 6, "rightSource": 2, "rightOperand": "", "staticValue": "owner" }
+        ],
+        "nestedGroups": []
+      }
+    },
+    {
+      "schemaName": "Task",
+      "policyName": "task-edit-own",
+      "policyDescription": "The owner changes only their own tasks",
+      "policyType": 0,
+      "operation": 2,
+      "fieldNames": [],
+      "priority": 0,
+      "isAllowPolicy": true,
+      "ruleGroup": {
+        "logicalOperator": 0,
+        "rules": [
+          { "leftSource": 1, "leftOperand": "CreatedBy", "operator": 0, "rightSource": 0, "rightOperand": "UserId" }
+        ],
+        "nestedGroups": []
+      }
+    },
+    {
+      "schemaName": "Task",
+      "policyName": "task-delete-own",
+      "policyDescription": "The owner removes only their own tasks",
+      "policyType": 0,
+      "operation": 3,
+      "fieldNames": [],
+      "priority": 0,
+      "isAllowPolicy": true,
+      "ruleGroup": {
+        "logicalOperator": 0,
+        "rules": [
+          { "leftSource": 1, "leftOperand": "CreatedBy", "operator": 0, "rightSource": 0, "rightOperand": "UserId" }
+        ],
+        "nestedGroups": []
+      }
+    }
+  ]
 }

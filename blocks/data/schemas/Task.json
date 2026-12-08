@@ -1,0 +1,12 @@
+{
+  "schemaName": "Task",
+  "collectionName": "Tasks",
+  "schemaType": 1,
+  "fields": [
+    { "name": "title", "type": "String", "isArray": false, "isRequired": true, "description": "The task title, up to 200 characters." },
+    { "name": "dueDate", "type": "DateTime", "isArray": false, "isRequired": false, "description": "Optional due date." },
+    { "name": "notes", "type": "String", "isArray": false, "isRequired": false, "description": "Optional notes." },
+    { "name": "done", "type": "Boolean", "isArray": false, "isRequired": false, "description": "Whether the task is done. Starts false." },
+    { "name": "finishedOn", "type": "DateTime", "isArray": false, "isRequired": false, "description": "When the task was ticked done." }
+  ]
+}
