@@ -36,6 +36,10 @@ export const defaultDictionary = {
   "done.undo": "Mark this task not done",
   "profile.title": "Profile",
   "profile.subtitle": "Your signed-in account.",
+  "profile.account": "Account",
+  "profile.email": "Email",
+  "profile.roles": "Roles",
+  "profile.none": "None",
   "notFound.title": "404",
   "notFound.message": "This page does not exist.",
   "notFound.home": "Back home"

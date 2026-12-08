@@ -10,3 +10,8 @@
 - [x] Tick a task done and move it to the folded Done section (blocks-data-gateway-crud, HM-02)
 - [x] Add Done section words in English and Bangla (blocks-localization-configuration, blocks-localization-implementation)
 - [x] Check and build app
+
+## T03 · profile page
+- [x] Redesign profile page in brutalist style (this app's CSS)
+- [x] Add profile page words in English and Bangla (blocks-localization-configuration)
+- [x] Check and build app

@@ -310,10 +310,19 @@ button { cursor: pointer; font: inherit; }
 .not-found h2 { font-size: 56px; margin: 0; }
 .not-found p { color: hsl(var(--muted-foreground)); margin: 8px 0 20px; }
 .invited-screen { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
-.profile-row { align-items: center; display: flex; gap: 16px; }
-.profile-lines { display: grid; gap: 4px; min-width: 0; }
-.profile-lines h2 { margin: 0; }
-.profile-lines span { align-items: center; display: inline-flex; gap: 6px; font-size: 13px; }
+/* Profile: account card */
+.profile-head { margin-bottom: 24px; }
+.profile-head .ds-h1 { margin-bottom: 8px; }
+.profile-card { display: grid; gap: 20px; padding: 24px; }
+.profile-identity { align-items: center; display: flex; gap: 18px; }
+.profile-text { display: grid; gap: 4px; min-width: 0; }
+.profile-name { font-family: var(--font-heading); font-size: var(--text-h2); font-weight: var(--heading-weight); letter-spacing: var(--heading-tracking); margin: 0; overflow-wrap: anywhere; }
+.profile-email { align-items: center; color: hsl(var(--muted-foreground)); display: inline-flex; font-family: var(--font-mono); font-size: 13px; gap: 6px; overflow-wrap: anywhere; }
+.profile-divider { border-top: 2px solid hsl(var(--foreground)); }
+.profile-facts { gap: 16px; }
+.profile-facts > div { grid-template-columns: minmax(90px, 32%) minmax(0, 1fr); }
+.profile-facts dt { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: var(--label-transform); }
+.profile-roles { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* App frame: top bar + page body */
 .todo-frame { display: flex; flex-direction: column; min-height: 100vh; }

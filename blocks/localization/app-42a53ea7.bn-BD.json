@@ -38,5 +38,9 @@
   "profile.subtitle": "আপনার সাইন-ইন করা অ্যাকাউন্ট।",
   "notFound.title": "৪০৪",
   "notFound.message": "এই পৃষ্ঠাটি নেই।",
-  "notFound.home": "শুরুতে ফিরুন"
+  "notFound.home": "শুরুতে ফিরুন",
+  "profile.account": "অ্যাকাউন্ট",
+  "profile.email": "ইমেইল",
+  "profile.roles": "ভূমিকা",
+  "profile.none": "কিছু নেই"
 }

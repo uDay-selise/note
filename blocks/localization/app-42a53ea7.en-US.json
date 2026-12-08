@@ -38,5 +38,9 @@
   "profile.subtitle": "Your signed-in account.",
   "notFound.title": "404",
   "notFound.message": "This page does not exist.",
-  "notFound.home": "Back home"
+  "notFound.home": "Back home",
+  "profile.account": "Account",
+  "profile.email": "Email",
+  "profile.roles": "Roles",
+  "profile.none": "None"
 }
